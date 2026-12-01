@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Backdrop;
+namespace ErnestDefoe\Backdrop;
 
 use Flarum\Foundation\Paths;
 use Flarum\Http\UrlGenerator;

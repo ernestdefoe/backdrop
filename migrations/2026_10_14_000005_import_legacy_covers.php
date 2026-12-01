@@ -1,6 +1,6 @@
 <?php
 
-use Ernestdefoe\Backdrop\LegacyImport;
+use ErnestDefoe\Backdrop\LegacyImport;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Illuminate\Database\Schema\Builder;
 

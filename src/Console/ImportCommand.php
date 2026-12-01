@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Backdrop\Console;
+namespace ErnestDefoe\Backdrop\Console;
 
-use Ernestdefoe\Backdrop\CoverStore;
-use Ernestdefoe\Backdrop\LegacyImport;
+use ErnestDefoe\Backdrop\CoverStore;
+use ErnestDefoe\Backdrop\LegacyImport;
 use Flarum\Console\AbstractCommand;
 
 class ImportCommand extends AbstractCommand

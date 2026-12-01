@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Backdrop\Api;
+namespace ErnestDefoe\Backdrop\Api;
 
-use Ernestdefoe\Backdrop\Presets;
+use ErnestDefoe\Backdrop\Presets;
 use Flarum\Http\Exception\MethodNotAllowedException;
 use Flarum\Http\RequestUtil;
 use Illuminate\Support\Arr;

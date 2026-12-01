@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Backdrop\Api;
+namespace ErnestDefoe\Backdrop\Api;
 
-use Ernestdefoe\Backdrop\Covers;
+use ErnestDefoe\Backdrop\Covers;
 use Flarum\Api\Context;
 use Flarum\Api\Endpoint;
 use Illuminate\Support\Arr;

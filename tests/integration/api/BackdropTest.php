@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Backdrop\Tests\integration\api;
+namespace ErnestDefoe\Backdrop\Tests\integration\api;
 
-use Ernestdefoe\Backdrop\CoverStore;
-use Ernestdefoe\Backdrop\CoverValidator;
-use Ernestdefoe\Backdrop\LegacyImport;
+use ErnestDefoe\Backdrop\CoverStore;
+use ErnestDefoe\Backdrop\CoverValidator;
+use ErnestDefoe\Backdrop\LegacyImport;
 use Flarum\Group\Group;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;

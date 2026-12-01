@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Backdrop\Api;
+namespace ErnestDefoe\Backdrop\Api;
 
-use Ernestdefoe\Backdrop\CoverStore;
+use ErnestDefoe\Backdrop\CoverStore;
 use Flarum\Api\Context;
 use Flarum\Api\Schema;
 use Flarum\User\User;

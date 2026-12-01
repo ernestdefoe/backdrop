@@ -1,16 +1,16 @@
 <?php
 
-use Ernestdefoe\Backdrop\Access\UserPolicy;
-use Ernestdefoe\Backdrop\Api\DefaultCoverController;
-use Ernestdefoe\Backdrop\Api\PresetsController;
-use Ernestdefoe\Backdrop\Api\UserEndpoints;
-use Ernestdefoe\Backdrop\Api\UserFields;
-use Ernestdefoe\Backdrop\Console\ImportCommand;
-use Ernestdefoe\Backdrop\CoverStore;
-use Ernestdefoe\Backdrop\DeleteCoverWithUser;
-use Ernestdefoe\Backdrop\DetachDeletedFofFile;
-use Ernestdefoe\Backdrop\Settings;
-use Ernestdefoe\Backdrop\UploadThrottler;
+use ErnestDefoe\Backdrop\Access\UserPolicy;
+use ErnestDefoe\Backdrop\Api\DefaultCoverController;
+use ErnestDefoe\Backdrop\Api\PresetsController;
+use ErnestDefoe\Backdrop\Api\UserEndpoints;
+use ErnestDefoe\Backdrop\Api\UserFields;
+use ErnestDefoe\Backdrop\Console\ImportCommand;
+use ErnestDefoe\Backdrop\CoverStore;
+use ErnestDefoe\Backdrop\DeleteCoverWithUser;
+use ErnestDefoe\Backdrop\DetachDeletedFofFile;
+use ErnestDefoe\Backdrop\Settings;
+use ErnestDefoe\Backdrop\UploadThrottler;
 use Flarum\Api\Resource\ForumResource;
 use Flarum\Api\Resource\UserResource;
 use Flarum\Api\Schema;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Backdrop;
+namespace ErnestDefoe\Backdrop;
 
 use Flarum\Foundation\AbstractImageValidator;
 use Flarum\Settings\SettingsRepositoryInterface;

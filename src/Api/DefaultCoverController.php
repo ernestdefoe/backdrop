@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Backdrop\Api;
+namespace ErnestDefoe\Backdrop\Api;
 
-use Ernestdefoe\Backdrop\CoverStore;
-use Ernestdefoe\Backdrop\CoverValidator;
-use Ernestdefoe\Backdrop\Frame;
-use Ernestdefoe\Backdrop\Settings;
+use ErnestDefoe\Backdrop\CoverStore;
+use ErnestDefoe\Backdrop\CoverValidator;
+use ErnestDefoe\Backdrop\Frame;
+use ErnestDefoe\Backdrop\Settings;
 use Flarum\Foundation\ValidationException;
 use Flarum\Http\RequestUtil;
 use Flarum\Locale\TranslatorInterface;

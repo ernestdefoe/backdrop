@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Backdrop\Access;
+namespace ErnestDefoe\Backdrop\Access;
 
 use Flarum\User\Access\AbstractPolicy;
 use Flarum\User\User;

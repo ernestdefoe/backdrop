@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Backdrop;
+namespace ErnestDefoe\Backdrop;
 
 use Flarum\Http\RequestUtil;
 use Illuminate\Contracts\Cache\Repository;
