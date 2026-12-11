@@ -87,7 +87,7 @@ class Presets
         }
 
         $this->validator->assertImageValid('cover', $file);
-        $frame = Frame::fromInput($input);
+        $frame = Frame::fromInput($input, $this->translator);
         $this->assertRoom($this->all());
 
         // Encoding is the slow part, so it happens outside the lock; the
@@ -123,7 +123,7 @@ class Presets
      */
     public function reframe(string $id, array $input): void
     {
-        $frame = Frame::fromInput($input);
+        $frame = Frame::fromInput($input, $this->translator);
 
         $this->mutate(function (array $list) use ($id, $frame) {
             $this->find($id, true);

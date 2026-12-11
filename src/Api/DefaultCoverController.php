@@ -27,6 +27,7 @@ class DefaultCoverController implements RequestHandlerInterface
         protected CoverStore $store,
         protected CoverValidator $validator,
         protected TranslatorInterface $translator,
+        protected Settings $backdrop,
     ) {
     }
 
@@ -46,7 +47,7 @@ class DefaultCoverController implements RequestHandlerInterface
                 }
 
                 $this->validator->assertImageValid('cover', $file);
-                $frame = Frame::fromInput($input);
+                $frame = Frame::fromInput($input, $this->translator);
                 $stored = $this->store->store($file);
 
                 try {
@@ -66,7 +67,7 @@ class DefaultCoverController implements RequestHandlerInterface
                     throw new ValidationException(['cover' => $this->translator->trans('ernestdefoe-backdrop.api.no_cover')]);
                 }
 
-                $this->saveFrame(Frame::fromInput($input));
+                $this->saveFrame(Frame::fromInput($input, $this->translator));
                 break;
 
             default:
@@ -75,7 +76,7 @@ class DefaultCoverController implements RequestHandlerInterface
                 $this->store->delete($current);
         }
 
-        return new JsonResponse(['data' => resolve(Settings::class)->defaultCover()]);
+        return new JsonResponse(['data' => $this->backdrop->defaultCover()]);
     }
 
     protected function saveFrame(Frame $frame): void

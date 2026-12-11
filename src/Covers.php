@@ -34,7 +34,7 @@ class Covers
         }
 
         $this->validator->assertImageValid('cover', $file);
-        $frame = Frame::fromInput($input);
+        $frame = Frame::fromInput($input, $this->translator);
 
         $previous = $user->backdrop_cover;
 
@@ -82,7 +82,7 @@ class Covers
         // Under the gallery's lock, so the cover cannot be deleted in between.
         $preset = $this->presets->locked(function () use ($user, $input) {
             $preset = $this->presets->find($input['preset'] ?? null, true);
-            $frame = Frame::fromInput(array_merge($preset, array_filter($input, fn ($v) => $v !== null && $v !== '')));
+            $frame = Frame::fromInput(array_merge($preset, array_filter($input, fn ($v) => $v !== null && $v !== '')), $this->translator);
 
             $previous = $user->backdrop_cover;
             $user->backdrop_cover = $preset['file'];
@@ -112,7 +112,7 @@ class Covers
             throw new ValidationException(['cover' => $this->translator->trans('ernestdefoe-backdrop.api.no_cover')]);
         }
 
-        $this->applyFrame($user, Frame::fromInput($input));
+        $this->applyFrame($user, Frame::fromInput($input, $this->translator));
         $user->save();
 
         return $user;

@@ -6,9 +6,20 @@ use ErnestDefoe\Backdrop\CoverStore;
 use Flarum\Api\Context;
 use Flarum\Api\Schema;
 use Flarum\User\User;
+use Illuminate\Contracts\Container\Container;
 
 class UserFields
 {
+    /**
+     * CoverStore is built on first use, not here: fields are collected while
+     * the routes are built, and its disk needs the URL generator, which needs
+     * those routes.
+     */
+    public function __construct(
+        protected Container $container,
+    ) {
+    }
+
     /**
      * Cover data lives in columns on `users`, like core's avatar_url, so it
      * arrives with every user row that is already being loaded: no relation,
@@ -33,7 +44,7 @@ class UserFields
                         return null;
                     }
 
-                    $store = resolve(CoverStore::class);
+                    $store = $this->container->make(CoverStore::class);
 
                     return [
                         'url' => $store->url($user->backdrop_cover),

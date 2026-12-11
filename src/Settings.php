@@ -3,6 +3,7 @@
 namespace ErnestDefoe\Backdrop;
 
 use Flarum\Settings\SettingsRepositoryInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Setting keys, and the one forum attribute they are published as.
@@ -26,6 +27,7 @@ class Settings
     public function __construct(
         protected SettingsRepositoryInterface $settings,
         protected CoverStore $store,
+        protected TranslatorInterface $translator,
     ) {
     }
 
@@ -58,7 +60,7 @@ class Settings
         }
 
         $frame = json_decode((string) $this->settings->get(self::DEFAULT_FRAME), true);
-        $frame = Frame::fromInput(is_array($frame) ? $frame : []);
+        $frame = Frame::fromInput(is_array($frame) ? $frame : [], $this->translator);
 
         return [
             'url' => (string) $this->store->url($stored),

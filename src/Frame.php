@@ -24,23 +24,24 @@ final class Frame
 
     /**
      * Read a frame from request input. A missing value keeps the default; a
-     * present but invalid one is refused rather than silently clamped.
+     * present but invalid one is refused rather than silently clamped. The
+     * caller passes its translator for the refusal.
      *
      * @param array<string, mixed> $input
      */
-    public static function fromInput(array $input): self
+    public static function fromInput(array $input, TranslatorInterface $translator): self
     {
         return new self(
-            self::number($input, 'x', 0, 100, 50.0),
-            self::number($input, 'y', 0, 100, 50.0),
-            self::number($input, 'zoom', self::ZOOM_MIN, self::ZOOM_MAX, 1.0),
+            self::number($input, 'x', 0, 100, 50.0, $translator),
+            self::number($input, 'y', 0, 100, 50.0, $translator),
+            self::number($input, 'zoom', self::ZOOM_MIN, self::ZOOM_MAX, 1.0, $translator),
         );
     }
 
     /**
      * @param array<string, mixed> $input
      */
-    private static function number(array $input, string $key, float $min, float $max, float $default): float
+    private static function number(array $input, string $key, float $min, float $max, float $default, TranslatorInterface $translator): float
     {
         if (! array_key_exists($key, $input) || $input[$key] === null || $input[$key] === '') {
             return $default;
@@ -50,7 +51,7 @@ final class Frame
 
         if (! is_numeric($value) || ($value = (float) $value) < $min || $value > $max) {
             throw new ValidationException([
-                $key => resolve(TranslatorInterface::class)->trans('ernestdefoe-backdrop.api.invalid_'.($key === 'zoom' ? 'zoom' : 'focus')),
+                $key => $translator->trans('ernestdefoe-backdrop.api.invalid_'.($key === 'zoom' ? 'zoom' : 'focus')),
             ]);
         }
 

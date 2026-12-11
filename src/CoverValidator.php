@@ -3,8 +3,11 @@
 namespace ErnestDefoe\Backdrop;
 
 use Flarum\Foundation\AbstractImageValidator;
+use Flarum\Locale\TranslatorInterface;
 use Flarum\Settings\SettingsRepositoryInterface;
+use Illuminate\Validation\Factory;
 use Intervention\Gif\Decoder as GifDecoder;
+use Intervention\Image\ImageManager;
 use Psr\Http\Message\UploadedFileInterface;
 use Throwable;
 
@@ -17,9 +20,18 @@ class CoverValidator extends AbstractImageValidator
      */
     public const MAX_ANIMATION_PIXELS = 8_000_000;
 
+    public function __construct(
+        Factory $validator,
+        TranslatorInterface $translator,
+        ImageManager $imageManager,
+        protected SettingsRepositoryInterface $settings,
+    ) {
+        parent::__construct($validator, $translator, $imageManager);
+    }
+
     public function getMaxSize(): int
     {
-        $kb = (int) resolve(SettingsRepositoryInterface::class)->get('ernestdefoe-backdrop.max_size');
+        $kb = (int) $this->settings->get('ernestdefoe-backdrop.max_size');
 
         return $kb > 0 ? $kb : 4096;
     }

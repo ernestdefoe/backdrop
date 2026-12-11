@@ -8,6 +8,13 @@ use Flarum\Console\AbstractCommand;
 
 class ImportCommand extends AbstractCommand
 {
+    public function __construct(
+        protected LegacyImport $import,
+        protected CoverStore $store,
+    ) {
+        parent::__construct();
+    }
+
     protected function configure(): void
     {
         $this
@@ -17,14 +24,13 @@ class ImportCommand extends AbstractCommand
 
     protected function fire(): int
     {
-        $import = resolve(LegacyImport::class);
-        $counts = $import->import();
+        $counts = $this->import->import();
 
         if ($counts['coverStudio'] + $counts['sycho'] > 0) {
             $this->info("Imported {$counts['coverStudio']} Cover Studio and {$counts['sycho']} Profile Cover covers.");
         }
 
-        $this->info('Copied '.$import->localize(resolve(CoverStore::class)).' cover files onto Backdrop\'s storage.');
+        $this->info('Copied '.$this->import->localize($this->store).' cover files onto Backdrop\'s storage.');
         $this->info('The old extension\'s data and files were left untouched.');
 
         return 0;

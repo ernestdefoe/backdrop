@@ -7,6 +7,7 @@ use Flarum\Http\UrlGenerator;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Schema\Builder;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;
 
 /**
@@ -39,6 +40,9 @@ class LegacyImport
         protected ConnectionInterface $db,
         protected SettingsRepositoryInterface $settings,
         protected Paths $paths,
+        protected FofUpload $fof,
+        protected UrlGenerator $url,
+        protected TranslatorInterface $translator,
     ) {
         $this->schema = $db->getSchemaBuilder();
     }
@@ -79,7 +83,7 @@ class LegacyImport
 
         // While FoF Upload is in use, a cover that is one of its files stays
         // there, in the member's My Media.
-        if (resolve(FofUpload::class)->enabled()) {
+        if ($this->fof->enabled()) {
             $query->whereNull('backdrop_file_id');
         }
 
@@ -178,7 +182,7 @@ class LegacyImport
         }
 
         try {
-            $frame = Frame::fromInput($frame);
+            $frame = Frame::fromInput($frame, $this->translator);
         } catch (Throwable) {
             $frame = new Frame();
         }
@@ -295,7 +299,7 @@ class LegacyImport
      */
     protected function forumBase(): string
     {
-        return rtrim(resolve(UrlGenerator::class)->to('forum')->base(), '/').'/';
+        return rtrim($this->url->to('forum')->base(), '/').'/';
     }
 
     protected static function isHttp(string $url): bool
