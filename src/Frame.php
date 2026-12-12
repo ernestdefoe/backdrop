@@ -3,7 +3,7 @@
 namespace ErnestDefoe\Backdrop;
 
 use Flarum\Foundation\ValidationException;
-use Flarum\Locale\TranslatorInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Where a cover is framed: a focal point as x/y percentages of the image, and
