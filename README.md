@@ -10,14 +10,14 @@ Backdrop is built to sit quietly beside your other extensions: it adds to two of
 
 ## Features
 
-- **A cover gallery.** Upload up to 24 covers at once in the admin, frame each one, and drag them into the order members see. Members choose one and can still frame it their own way. Each gallery image is stored once, however many members use it. Delete one and its members fall back to the default cover.
+- **A cover gallery.** Upload covers in the admin (the gallery holds up to 24), frame each one, and drag them into the order members see. Members choose one and can still frame it their own way. Each gallery image is stored once, however many members use it. Delete one and its members fall back to the default cover.
 - **Upload and frame.** Drag the image to choose what shows, zoom from 0.5× to 4× with the slider, the scroll wheel or `+` / `-`, and move it with the arrow keys. Below 1× the edges are filled with a blurred copy of the image. Reframe at any time without uploading again.
 - **Everywhere a profile card appears:** the profile, hover cards on posts, and [FoF User Directory](https://github.com/FriendsOfFlarum/user-directory). Small cards get a lighter copy of the image.
 - **A default cover** for members who have not set one, chosen and framed in the admin.
 - **A readability shade** (gradient, even darken or none) so names and stats stay legible on bright photos.
 - **Light on your server.** Uploads are stored as WebP, at most 1920px wide and 4096px tall, plus a 960px copy for cards. Animated GIFs stay animated, up to 8 million pixels across all their frames. JPEG, PNG, WebP and GIF are accepted, and size, dimensions and frame count are all checked before an image is decoded.
 - **Works with FoF Upload, or without it.** When [FoF Upload](https://github.com/FriendsOfFlarum/upload) is enabled, a member's cover goes through it like their other images: its storage (local, S3 and the rest), resizing, watermark and WebP thumbnails, and the cover appears in their My Media. Deleting it there removes the cover. Forums without FoF Upload, and members it does not let upload images, use Backdrop's own storage (`public/assets/backdrop`). An admin setting turns the FoF Upload route off. Gallery and default covers are site assets and always use Backdrop's storage.
-- **Permissions, in Flarum's own grid.** *Choose a profile cover from the gallery* and *Upload own profile cover* are separate, and both go to Members on install. Grant them to any groups you like: revoke uploading for a gallery-only forum, or keep uploads for a supporters group. A member who loses both can still frame or remove the cover they have. Changing someone else's cover needs core's *Edit users* permission. Uploads are limited to six a minute per member.
+- **Permissions, in Flarum's own grid.** *Choose a profile cover from the gallery* and *Upload own profile cover* are separate, and both go to Members on install. Grant them to any groups you like: revoke uploading for a gallery-only forum, or keep uploads for a supporters group. A member who loses both can still frame or remove the cover they have. Changing someone else's cover needs core's *Edit user attributes* permission. Uploads are limited to six a minute per member.
 
 ![Choosing and framing a cover from the gallery](.github/screenshots/editor.png)
 
@@ -29,11 +29,11 @@ Backdrop is built to sit quietly beside your other extensions: it adds to two of
 
 ```sh
 composer require ernestdefoe/backdrop
-php flarum migrate
+php flarum extension:enable ernestdefoe-backdrop
 php flarum cache:clear
 ```
 
-Then enable **Backdrop** in the admin panel.
+Enabling runs Backdrop's migrations; you can enable it in the admin panel instead of with the command.
 
 ## Updating
 
@@ -51,9 +51,9 @@ Backdrop brings across covers from **tryhackx/flarum-cover-studio** and **sycho/
 # 1. Disable the old extension in the admin, then remove it
 composer remove tryhackx/flarum-cover-studio      # or sycho/flarum-profile-cover
 
-# 2. Install Backdrop and enable it in the admin
+# 2. Install and enable Backdrop (or enable it in the admin)
 composer require ernestdefoe/backdrop
-php flarum migrate
+php flarum extension:enable ernestdefoe-backdrop
 php flarum cache:clear
 
 # 3. Copy the cover files onto Backdrop's own storage
