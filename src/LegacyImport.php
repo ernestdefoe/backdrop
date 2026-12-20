@@ -5,6 +5,7 @@ namespace ErnestDefoe\Backdrop;
 use Flarum\Foundation\Paths;
 use Flarum\Http\UrlGenerator;
 use Flarum\Settings\SettingsRepositoryInterface;
+use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Schema\Builder;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -41,7 +42,7 @@ class LegacyImport
         protected SettingsRepositoryInterface $settings,
         protected Paths $paths,
         protected FofUpload $fof,
-        protected UrlGenerator $url,
+        protected Container $container,
         protected TranslatorInterface $translator,
     ) {
         $this->schema = $db->getSchemaBuilder();
@@ -293,13 +294,15 @@ class LegacyImport
     }
 
     /**
-     * Resolved only when needed: building the URL generator builds the route
-     * table, and inside the enable migration that happens before Backdrop's
-     * own routes are registered, leaving that boot without them.
+     * Resolved only when needed, never in the constructor: building the URL
+     * generator builds the route tables, and inside the enable migration that
+     * happens before any extension's routes are registered, so that boot would
+     * answer every extension route with a 404 (Backdrop 1.0.3, seen as Onramp's
+     * Dossier step test failing on a fresh database).
      */
     protected function forumBase(): string
     {
-        return rtrim($this->url->to('forum')->base(), '/').'/';
+        return rtrim($this->container->make(UrlGenerator::class)->to('forum')->base(), '/').'/';
     }
 
     protected static function isHttp(string $url): bool

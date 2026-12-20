@@ -6,6 +6,7 @@ use ErnestDefoe\Backdrop\CoverStore;
 use ErnestDefoe\Backdrop\CoverValidator;
 use ErnestDefoe\Backdrop\LegacyImport;
 use Flarum\Group\Group;
+use Flarum\Http\UrlGenerator;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use Flarum\User\User;
@@ -117,6 +118,25 @@ class BackdropTest extends TestCase
         $importing = array_values(array_filter($migrations, fn ($file) => str_contains(file_get_contents($file), 'LegacyImport::class)->import()')));
 
         $this->assertSame([end($migrations)], $importing);
+    }
+
+    #[Test]
+    public function building_the_legacy_import_leaves_the_route_tables_alone(): void
+    {
+        // The enable migration builds LegacyImport before any extension's
+        // routes are registered. In 1.0.3 it took the URL generator in its
+        // constructor, which built the route tables there and then, so every
+        // extension route in that boot answered 404.
+        $container = $this->app()->getContainer();
+        $container->forgetInstance(UrlGenerator::class);
+        $built = false;
+        $container->resolving(UrlGenerator::class, function () use (&$built) {
+            $built = true;
+        });
+
+        $container->make(LegacyImport::class);
+
+        $this->assertFalse($built);
     }
 
     #[Test]
